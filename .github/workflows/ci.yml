@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-test:
+    name: Check & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Validate manifest and icons
+        run: |
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            if (m.manifest_version !== 3) throw new Error('Expected Manifest V3');
+            const files = [
+              m.background.service_worker,
+              m.action.default_popup,
+              m.side_panel.default_path,
+              m.options_ui.page,
+              ...Object.values(m.icons),
+            ];
+            for (const f of files) {
+              if (!fs.existsSync(f)) throw new Error('Missing file: ' + f);
+            }
+            console.log('Manifest valid:', m.name, 'v' + m.version);
+          "
+
+      - name: Syntax check all JS modules
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm test
+
+  package:
+    name: Package Extension ZIP
+    needs: check-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build extension archive
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          ZIP_NAME="cookievault-v${VERSION}.zip"
+          zip -r "$ZIP_NAME" manifest.json icons background lib options popup sidepanel styles
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+          ls -lh "$ZIP_NAME"
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: cookievault-extension
+          path: ${{ env.ZIP_NAME }}
+          if-no-files-found: error

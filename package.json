@@ -1,0 +1,12 @@
+{
+  "name": "cookievault-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CookieVault — unified MV3 cookie & storage manager for Edge/Chrome.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check background/service-worker.js lib/cookies.js lib/decode.js lib/formats.js lib/i18n.js lib/locales/en.js lib/locales/ru.js lib/storage.js lib/web-storage.js lib/ui/icons.js lib/ui/dom.js lib/ui/shell.js lib/ui/render-activity.js lib/ui/render-web-storage.js lib/ui-app.js options/options.js",
+    "build:zip": "zip -r cookievault-extension.zip manifest.json icons background lib options popup sidepanel styles"
+  }
+}

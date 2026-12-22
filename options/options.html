@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookieVault — Options & Rules</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/app.css" />
+  <link rel="stylesheet" href="../styles/options.css" />
+</head>
+<body>
+  <div class="options-shell">
+    <header class="options-header">
+      <div class="options-brand">
+        <img src="../icons/icon-48.png" alt="CookieVault" />
+        <div>
+          <h1>CookieVault</h1>
+          <p>Protected cookies, block rules, preferences & offline backups</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="options-layout">
+      <nav class="nav" id="options-nav" aria-label="Settings sections">
+        <button class="nav-item active" data-panel="protected">
+          <span>Protected Cookies</span>
+          <span class="nav-badge" id="badge-protected">0</span>
+        </button>
+        <button class="nav-item" data-panel="blocked">
+          <span>Block Rules</span>
+          <span class="nav-badge" id="badge-blocked">0</span>
+        </button>
+        <button class="nav-item" data-panel="preferences">
+          <span>Preferences</span>
+        </button>
+        <button class="nav-item" data-panel="backup">
+          <span>Backup & Restore</span>
+        </button>
+      </nav>
+
+      <main>
+        <!-- Protected Cookies -->
+        <section class="panel" id="panel-protected">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Protected Cookies</h2>
+              <p class="panel-desc">Locked cookies are skipped by Delete All and automatically restored if changed or removed.</p>
+            </div>
+            <button id="btn-clear-protected" class="btn btn-danger btn-sm">Clear All</button>
+          </div>
+          <div class="panel-body">
+            <div id="protected-container"></div>
+          </div>
+        </section>
+
+        <!-- Block Rules -->
+        <section class="panel" id="panel-blocked" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Block Rules</h2>
+              <p class="panel-desc">Cookies matching enabled rules are deleted automatically whenever a site tries to set them.</p>
+            </div>
+            <button id="btn-clear-blocked" class="btn btn-danger btn-sm">Clear All</button>
+          </div>
+          <div class="panel-body">
+            <form id="form-add-rule" class="rule-form">
+              <div class="field">
+                <label class="field-label" for="rule-domain">Domain</label>
+                <input id="rule-domain" class="field-input" placeholder="example.com or *" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="rule-name">Cookie Name / Pattern</label>
+                <input id="rule-name" class="field-input" placeholder="Leave empty for all" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="rule-mode">Match Mode</label>
+                <select id="rule-mode" class="field-select">
+                  <option value="exact">Exact</option>
+                  <option value="contains">Contains</option>
+                  <option value="wildcard">Wildcard (*)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Rule</button>
+            </form>
+            <div id="blocked-container"></div>
+          </div>
+        </section>
+
+        <!-- Preferences -->
+        <section class="panel" id="panel-preferences" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Preferences</h2>
+              <p class="panel-desc">Customize appearance and behavior across popup and side panel.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Theme</div>
+                <div class="setting-desc">Follow Edge/OS theme or lock to Dark / Light mode.</div>
+              </div>
+              <select id="pref-theme" class="field-select" style="width: 140px;">
+                <option value="system">System</option>
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select>
+            </div>
+
+            <div class="setting-block">
+              <div>
+                <div class="setting-title">List Density</div>
+                <div class="setting-desc">Choose how much detail each cookie and storage row displays before expanding.</div>
+              </div>
+              <div class="density-grid" id="density-picker">
+                <button type="button" class="picker-card" data-density="comfort">
+                  <div class="wire">
+                    <div class="wire-bar accent w45"></div>
+                    <div class="wire-bar w85"></div>
+                    <div class="wire-row"><span class="wire-pill"></span><span class="wire-pill green"></span></div>
+                  </div>
+                  <span class="picker-title">Comfort</span>
+                  <span class="picker-sub">Cards, values & badges</span>
+                </button>
+                <button type="button" class="picker-card" data-density="compact">
+                  <div class="wire">
+                    <div class="wire-bar accent w45"></div>
+                    <div class="wire-bar w85"></div>
+                  </div>
+                  <span class="picker-title">Compact</span>
+                  <span class="picker-sub">Name + value only</span>
+                </button>
+                <button type="button" class="picker-card" data-density="minimal">
+                  <div class="wire">
+                    <div class="wire-bar accent w60"></div>
+                    <div class="wire-bar w45"></div>
+                    <div class="wire-bar w60"></div>
+                  </div>
+                  <span class="picker-title">Minimal</span>
+                  <span class="picker-sub">Names list (50–500+)</span>
+                </button>
+                <button type="button" class="picker-card" data-density="table">
+                  <div class="wire">
+                    <div class="wire-row"><span class="wire-bar accent w30"></span><span class="wire-bar w60"></span></div>
+                    <div class="wire-row"><span class="wire-bar w30"></span><span class="wire-bar w60"></span></div>
+                    <div class="wire-row"><span class="wire-bar w30"></span><span class="wire-bar w60"></span></div>
+                  </div>
+                  <span class="picker-title">Table</span>
+                  <span class="picker-sub">DevTools grid columns</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div>
+                <div class="setting-title">Popup Window Size</div>
+                <div class="setting-desc">Pick a preset or enter exact dimensions. You can also drag the bottom-left corner of the popup.</div>
+              </div>
+              <div class="size-grid" id="size-picker">
+                <button type="button" class="picker-card" data-size="380x520">
+                  <div class="size-preview-wrap"><div class="size-rect" style="width:26px;height:34px;"></div></div>
+                  <span class="picker-title">Compact</span>
+                  <span class="picker-sub">380×520</span>
+                </button>
+                <button type="button" class="picker-card" data-size="430x590">
+                  <div class="size-preview-wrap"><div class="size-rect" style="width:30px;height:39px;"></div></div>
+                  <span class="picker-title">Standard</span>
+                  <span class="picker-sub">430×590</span>
+                </button>
+                <button type="button" class="picker-card" data-size="460x600">
+                  <div class="size-preview-wrap"><div class="size-rect" style="width:32px;height:40px;"></div></div>
+                  <span class="picker-title">Tall</span>
+                  <span class="picker-sub">460×600</span>
+                </button>
+                <button type="button" class="picker-card" data-size="580x590">
+                  <div class="size-preview-wrap"><div class="size-rect" style="width:41px;height:39px;"></div></div>
+                  <span class="picker-title">Wide</span>
+                  <span class="picker-sub">580×590</span>
+                </button>
+                <button type="button" class="picker-card" data-size="760x600">
+                  <div class="size-preview-wrap"><div class="size-rect" style="width:54px;height:40px;"></div></div>
+                  <span class="picker-title">Max</span>
+                  <span class="picker-sub">760×600</span>
+                </button>
+              </div>
+              <div class="custom-size-row">
+                <input id="pref-width" class="field-input" type="number" min="360" max="800" step="10" aria-label="Popup width" />
+                <span class="size-sep">×</span>
+                <input id="pref-height" class="field-input" type="number" min="420" max="600" step="10" aria-label="Popup height" />
+                <button type="button" id="btn-apply-size" class="btn btn-sm btn-primary">Apply</button>
+                <button type="button" id="btn-reset-size" class="btn btn-sm">Reset</button>
+                <span class="size-hint">Range: 360–800 × 420–600 px</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Language</div>
+                <div class="setting-desc">Interface language for tabs and primary actions.</div>
+              </div>
+              <select id="pref-lang" class="field-select" style="width: 140px;">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Default Export Format</div>
+                <div class="setting-desc">Pre-selected format when opening the Export dialog.</div>
+              </div>
+              <select id="pref-export" class="field-select" style="width: 140px;">
+                <option value="json">JSON</option>
+                <option value="header">Header</option>
+                <option value="netscape">Netscape</option>
+                <option value="curl">cURL</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Show Cookie Count Badge</div>
+                <div class="setting-desc">Display the active tab's cookie count on the toolbar icon.</div>
+              </div>
+              <label class="switch">
+                <input id="pref-badge" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Show Values Inline</div>
+                <div class="setting-desc">Preview cookie values right inside the collapsed card list.</div>
+              </div>
+              <label class="switch">
+                <input id="pref-inline" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Confirm Before Delete All</div>
+                <div class="setting-desc">Show a confirmation prompt before clearing non-protected cookies.</div>
+              </div>
+              <label class="switch">
+                <input id="pref-confirm" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Auto-Refresh Side Panel</div>
+                <div class="setting-desc">Automatically reload cookies when switching tabs or navigating.</div>
+              </div>
+              <label class="switch">
+                <input id="pref-autorefresh" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Backup & Restore -->
+        <section class="panel" id="panel-backup" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Backup & Restore</h2>
+              <p class="panel-desc">Everything stays 100% local on your machine. Export your rules & preferences as JSON anytime.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="backup-actions">
+              <button id="btn-backup-export" class="btn btn-primary">Download Rules Backup (.json)</button>
+              <button id="btn-backup-import" class="btn">Restore From Backup</button>
+              <input id="backup-file-input" class="file-input-hidden" type="file" accept=".json,application/json" />
+            </div>
+            <div id="backup-status" class="import-status">No recent backup action.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./options.js"></script>
+</body>
+</html>
